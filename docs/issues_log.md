@@ -1,0 +1,22 @@
+\# Issues and fixes log
+
+
+
+| Date | Issue | Cause | Fix |
+
+|---|---|---|---|
+
+| 2026-12-05 | `pip.exe` blocked | Device Guard policy on the laptop | Use `python -m pip` for all installs |
+
+| 2026-12-05 | OpenWeather returned 401 | New API key was not active yet | Waited; worked two days later |
+
+| 2026-12-07 | AQICN station id from website returned "Unknown ID" | Website station ids are not always valid in the API | Tried name, geo and search lookups |
+
+| 2026-12-07 | AQICN geo lookup returned a station in Srinagar, India | Nearest station in the API was far from the city | Rejected geo lookup |
+
+| 2026-12-07 | Islamabad US Embassy station last updated Feb 2026 | Station stopped reporting | Stopped using it |
+
+| 2026-12-07 | AQICN map bounds returned 0 stations around Rawalpindi | No live stations exposed to the API for this area | Switched to OpenWeather air pollution and Open-Meteo air quality |
+
+| 2026-12-07 | Wind speed units differ between sources | OpenWeather is m/s, Open-Meteo is km/h | Convert Open-Meteo to m/s before fusing |
+
