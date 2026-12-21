@@ -21,4 +21,4 @@
 | 2026-12-07 | Wind speed units differ between sources | OpenWeather is m/s, Open-Meteo is km/h | Convert Open-Meteo to m/s before fusing |
 
 | 2026-12-07 | Hopsworks install timed out | Slow connection to files.pythonhosted.org | Retried with a longer timeout |
-| 2026-12-09 | Hopsworks client crashed on import: `confluent_kafka` DLL blocked | Laptop Application Control policy blocks the file | Run Hopsworks code from GitHub Actions, not the laptop |
+| 2026-12-09 | Hopsworks client crashed on import: `confluent_kafka` DLL blocked | Laptop Application Control policy blocks the file | Run Hopsworks code from GitHub Actions, not the laptop || 2026-12-11 | Hopsworks upload failed: schema mismatch (bigint vs double) | A missing value turned integer columns into decimals | Cast all numeric columns to float and moved to raw_observations v2 |
