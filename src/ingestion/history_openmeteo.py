@@ -4,7 +4,7 @@ import pandas as pd
 import requests
 
 LAT, LON = 33.5651, 73.0169  # Rawalpindi
-DAYS = 60
+DAYS = 90
 
 
 def fetch(url, hourly):
