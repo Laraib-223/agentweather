@@ -1,0 +1,37 @@
+name: Train LSTM
+
+on:
+  workflow_dispatch:
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: |
+          python -m pip install requests python-dotenv pandas numpy
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Download history
+        run: python src/ingestion/history_openmeteo.py
+
+      - name: Build features
+        run: python src/features/run_features.py
+
+      - name: Train LSTM
+        run: python src/training/train_lstm.py
+
+      - name: Save results and model
+        uses: actions/upload-artifact@v4
+        with:
+          name: lstm-results
+          path: |
+            docs/model_results_lstm.csv
+            models/lstm.pt
