@@ -43,7 +43,17 @@ for col, label in METRICS.items():
     fig.savefig(OUT / f"eda_{col}.png", dpi=110)
     plt.close(fig)
 
-# 3. Correlation heatmap
+# 3. Time series of the last 30 days
+fig, axes = plt.subplots(len(METRICS), 1, figsize=(12, 2.2 * len(METRICS)), sharex=True)
+recent = df.index.max() - pd.Timedelta(days=30)
+for ax, (col, label) in zip(axes, METRICS.items()):
+    df.loc[df.index > recent, col].plot(ax=ax)
+    ax.set_ylabel(label, fontsize=8)
+fig.tight_layout()
+fig.savefig(OUT / "eda_last_30_days.png", dpi=100)
+plt.close(fig)
+
+# 4. Correlation heatmap
 corr = df[list(METRICS)].corr()
 fig, ax = plt.subplots(figsize=(8, 7))
 im = ax.imshow(corr, vmin=-1, vmax=1, cmap="coolwarm")
