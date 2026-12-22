@@ -14,3 +14,6 @@
 | 2026-12-11 | Hopsworks upload failed: schema mismatch (bigint vs double) | A missing value turned integer columns into decimals | Cast all numeric columns to float and moved to raw_observations v2 |
 | 2026-12-21 | Hourly workflow ran only about 34 times in 12 days | GitHub delays and skips scheduled runs on low-activity repos | Rely on the 90-day Open-Meteo backfill for training; keep the collector as extra data and impute gaps |
 | 2026-12-22 | scikit-learn crashed on import: DLL blocked | Laptop Application Control policy blocks the file | Run model training on GitHub Actions, not the laptop |
+| 2026-12-22 | Gemini generateContent call timed out after 60 s (model alias gemini-flash-latest) | Slow or overloaded model, or slow connection | Use a fixed model list with a 30 s timeout and a fallback order; log status and latency of every call |
+| 2026-12-22 | Gemini 2.5 flash and flash-lite returned 404 | Models closed to new API users | Use the newer lite and preview models; keep model names in config so they can change |
+| 2026-12-22 | gemini-3-flash-preview reply cut off mid-sentence | Probably the 300-token output limit used up by the model's thinking (not confirmed) | Raise the output limit and treat an incomplete reply as a failed call, then fall back |
