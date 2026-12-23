@@ -158,7 +158,7 @@ for subset in ("common_points", "all_hourly"):
     print(sub.pivot(index="metric", columns="model", values="R2").round(3).to_string())
 
 # Best deployable model per metric (Ridge, Random Forest or LSTM), judged on the common points
-rmse = res[res.subset == "common_points"].pivot(index="metric", columns="model", values="RMSE")
+rmse = res[res.subset == "all_hourly"].pivot(index="metric", columns="model", values="RMSE")
 best = {}
 for m in METRICS:
     cand = rmse.loc[m, ["ridge", "random_forest", "lstm"]]
