@@ -1,64 +1,64 @@
 {
   "aqi": {
-    "model": "random_forest",
-    "rmse": 18.31953506442429,
-    "naive_rmse": 21.43325956042653,
+    "model": "lstm",
+    "rmse": 18.977932541486677,
+    "naive_rmse": 24.693376045264053,
     "beats_naive": true,
-    "best_overall": "random_forest"
+    "best_overall": "lstm"
   },
   "temp_c": {
     "model": "ridge",
-    "rmse": 1.6922266940816344,
-    "naive_rmse": 1.4533339214301326,
+    "rmse": 1.6758498234904862,
+    "naive_rmse": 1.5244481977726587,
     "beats_naive": false,
     "best_overall": "naive_24h"
   },
   "precip_mm": {
     "model": "ridge",
-    "rmse": 0.295302743913988,
-    "naive_rmse": 0.21288614990297708,
-    "beats_naive": false,
-    "best_overall": "naive_24h"
+    "rmse": 0.5656792229269092,
+    "naive_rmse": 0.6998626238824962,
+    "beats_naive": true,
+    "best_overall": "ridge"
   },
   "rain_prob": {
     "model": "ridge",
-    "rmse": 19.432744640363534,
-    "naive_rmse": 22.589636266807545,
+    "rmse": 23.388690828983442,
+    "naive_rmse": 29.883641867785315,
     "beats_naive": true,
     "best_overall": "ridge"
   },
   "humidity": {
     "model": "ridge",
-    "rmse": 6.931253608425114,
-    "naive_rmse": 9.172317605513356,
+    "rmse": 7.155452967774574,
+    "naive_rmse": 9.836320710926678,
     "beats_naive": true,
     "best_overall": "ridge"
   },
   "uv_index": {
-    "model": "ridge",
-    "rmse": 0.34365063153159026,
-    "naive_rmse": 0.342946321582809,
-    "beats_naive": false,
-    "best_overall": "naive_24h"
+    "model": "random_forest",
+    "rmse": 0.39825794144607074,
+    "naive_rmse": 0.40662581236568257,
+    "beats_naive": true,
+    "best_overall": "random_forest"
   },
   "wind_speed_ms": {
     "model": "lstm",
-    "rmse": 0.8427328234811617,
-    "naive_rmse": 1.0430759697320606,
+    "rmse": 0.8257655672205512,
+    "naive_rmse": 1.0729421656306664,
     "beats_naive": true,
     "best_overall": "lstm"
   },
   "wind_sin": {
     "model": "random_forest",
-    "rmse": 0.6509121743199725,
-    "naive_rmse": 0.8806952068659151,
+    "rmse": 0.6888957230679353,
+    "naive_rmse": 0.8991902988281966,
     "beats_naive": true,
     "best_overall": "random_forest"
   },
   "wind_cos": {
     "model": "random_forest",
-    "rmse": 0.45024912949086615,
-    "naive_rmse": 0.5934017926795224,
+    "rmse": 0.4697670859809116,
+    "naive_rmse": 0.5808163601735039,
     "beats_naive": true,
     "best_overall": "random_forest"
   }
