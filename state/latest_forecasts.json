@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26 11:22:24.940043+00:00",
+  "updated": "2026-12-26 11:26:48.262666+00:00",
   "forecasts": [
     {
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "aqi",
-      "forecast": 102.23198869648874,
+      "forecast": 102.23198869648873,
       "model": "random_forest",
       "last_observed": 96.0
     },
@@ -13,7 +13,7 @@
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "temp_c",
-      "forecast": 14.73508725348726,
+      "forecast": 14.735087253487263,
       "model": "random_forest",
       "last_observed": 13.5
     },
@@ -29,7 +29,7 @@
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "rain_prob",
-      "forecast": 0.7908453941345215,
+      "forecast": 0.8441200256347656,
       "model": "lstm",
       "last_observed": 100.0
     },
@@ -37,7 +37,7 @@
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "humidity",
-      "forecast": 74.97290093319005,
+      "forecast": 75.75962444130074,
       "model": "ridge",
       "last_observed": 91.0
     },
@@ -45,9 +45,9 @@
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "uv_index",
-      "forecast": 1.508747691197692,
+      "forecast": 0.6508904160654161,
       "model": "random_forest",
-      "last_observed": 0.8
+      "last_observed": 0.35
     },
     {
       "forecast_time": "2026-12-26 11:00:00+00:00",
@@ -61,7 +61,7 @@
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "wind_sin",
-      "forecast": -0.9911678732526619,
+      "forecast": -0.9763353042348639,
       "model": "ridge",
       "last_observed": 0.7193398003386511
     },
@@ -69,7 +69,7 @@
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "wind_cos",
-      "forecast": 0.6301418542861938,
+      "forecast": 0.63365638256073,
       "model": "lstm",
       "last_observed": -0.6946583704589974
     },
@@ -77,7 +77,7 @@
       "forecast_time": "2026-12-26 11:00:00+00:00",
       "target_time": "2026-12-27 11:00:00+00:00",
       "metric": "wind_dir_deg",
-      "forecast": 302.44644374480026,
+      "forecast": 302.9841808074595,
       "model": "derived",
       "last_observed": 134.0
     }
