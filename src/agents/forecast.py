@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from monitoring.ledger import log_forecasts  # noqa: E402
+from monitoring.ledger import get_project, log_forecasts  # noqa: E402
 
 METRICS = ["aqi", "temp_c", "precip_mm", "rain_prob", "humidity", "uv_index",
            "wind_speed_ms", "wind_sin", "wind_cos"]
@@ -106,7 +106,7 @@ def forecast_all(df, mr):
 
 def forecast_node(state):
     load_dotenv()
-    project = hopsworks.login(api_key_value=os.getenv("HOPSWORKS_API_KEY"))
+    from monitoring.ledger import get_project, log_fproject = get_project()orecasts
     mr = project.get_model_registry()
     df = pd.read_csv("data/features.csv", index_col="timestamp_utc", parse_dates=True)
     rows = forecast_all(df, mr)

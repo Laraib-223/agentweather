@@ -1,4 +1,20 @@
+import os
+
 import pandas as pd
+
+_project = None
+
+
+def get_project():
+    """Log in to Hopsworks once per run and reuse the connection."""
+    global _project
+    if _project is None:
+        import hopsworks
+        from dotenv import load_dotenv
+
+        load_dotenv()
+        _project = hopsworks.login(api_key_value=os.getenv("HOPSWORKS_API_KEY"))
+    return _project
 
 
 def log_forecasts(project, rows):
