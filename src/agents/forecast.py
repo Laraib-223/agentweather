@@ -1,15 +1,12 @@
 import json
 import math
-import os
 import sys
 from pathlib import Path
 
-import hopsworks
 import joblib
 import numpy as np
 import pandas as pd
 import torch
-from dotenv import load_dotenv
 from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -105,8 +102,7 @@ def forecast_all(df, mr):
 
 
 def forecast_node(state):
-    load_dotenv()
-    from monitoring.ledger import get_project, log_fproject = get_project()orecasts
+    project = get_project()
     mr = project.get_model_registry()
     df = pd.read_csv("data/features.csv", index_col="timestamp_utc", parse_dates=True)
     rows = forecast_all(df, mr)
