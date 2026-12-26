@@ -1,0 +1,8 @@
+{
+  "report_id": "3760b1af70f646a3b1c52dcd78932fbd",
+  "report_time": "2026-12-26 11:21:55.925283+00:00",
+  "reason": "new_alert",
+  "headline": "Rawalpindi Weather: Mild Conditions with Unhealthy Air Quality for Sensitive Groups",
+  "body": "Rawalpindi residents can expect cool conditions over the next 24 hours as the temperature reaches 14.7 C alongside a humidity level of 75 percent. Winds will be blowing at a steady 2.1 meters per second coming from the north-west. The forecast indicates a minimal chance of rain at 1 percent, with a very light expected rain amount of 0.5 millimeters per hour. Additionally, the ultraviolet index is recorded at 1.5, suggesting low sun exposure during the day. \n\nAn air quality index of 102 has been registered, prompting an advisory that the air quality is unhealthy for sensitive groups. Residents falling into sensitive categories should take necessary precautions while outdoors today.",
+  "model": "gemini-flash-lite-latest"
+}
