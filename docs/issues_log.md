@@ -17,3 +17,5 @@
 | 2026-12-22 | Gemini generateContent call timed out after 60 s (model alias gemini-flash-latest) | Slow or overloaded model, or slow connection | Use a fixed model list with a 30 s timeout and a fallback order; log status and latency of every call |
 | 2026-12-22 | Gemini 2.5 flash and flash-lite returned 404 | Models closed to new API users | Use the newer lite and preview models; keep model names in config so they can change |
 | 2026-12-22 | gemini-3-flash-preview reply cut off mid-sentence | Probably the 300-token output limit used up by the model's thinking (not confirmed) | Raise the output limit and treat an incomplete reply as a failed call, then fall back |
+| 2026-12-26 | Forecast agent run failed with SyntaxError in forecast.py | A Find and Replace in Notepad mixed two lines together | Replaced the whole file and added a py_compile check before pushing |
+| 2026-12-26 | Alert text from the LLM stated the AQI but gave no advice | Prompt asked for advice but the model summarised the status | Keep the rule-based template as fallback; tighten the prompt and compare alert quality in the report |
