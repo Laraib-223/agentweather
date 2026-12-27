@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-26 19:46:03.038565+00:00",
+  "updated": "2026-12-27 00:06:17.826364+00:00",
   "alerts": [
     {
-      "alert_id": "463f7dd2d65e425589de90f86fd11755",
-      "alert_time": "2026-12-26 19:44:43.880965+00:00",
+      "alert_id": "1663ffdaf1ce44f19523e89aa68a378b",
+      "alert_time": "2026-12-27 00:04:33.016636+00:00",
       "metric": "aqi",
       "level": "advisory",
       "label": "air quality unhealthy for sensitive groups",
-      "value": 103.8673843378844,
-      "public": "Air quality in Rawalpindi is currently at an unhealthy level for sensitive groups, so monitor local conditions if you plan to spend time outdoors today.",
-      "sensitive": "Children, older adults, and individuals with asthma or heart conditions should limit prolonged outdoor exertion during this advisory.",
+      "value": 115.25871639362815,
+      "public": "Air quality in Rawalpindi is currently at an unhealthy level for sensitive groups, so monitor local conditions if you plan to be outside.",
+      "sensitive": "Children, older adults, and individuals with respiratory or heart conditions should limit prolonged outdoor exertion today.",
       "outdoor_workers": "Outdoor workers are advised to take frequent breaks in shaded areas and minimize heavy physical exertion where possible.",
       "model": "gemini-flash-lite-latest"
     },
     {
-      "alert_id": "8a4b9094be914b58ae28f4071fac3efc",
-      "alert_time": "2026-12-26 19:44:44.662422+00:00",
+      "alert_id": "385c3d8a5c004ceb99f556e7ff2fc691",
+      "alert_time": "2026-12-27 00:04:33.749491+00:00",
       "metric": "humidity",
       "level": "advisory",
       "label": "very high humidity",
-      "value": 91.66295097530076,
-      "public": "Drink plenty of water throughout the day to stay hydrated during periods of very high humidity.",
-      "sensitive": "Children, older adults, and individuals with respiratory conditions should remain indoors in well-ventilated areas.",
-      "outdoor_workers": "Outdoor workers must take frequent rest breaks in shaded areas and monitor themselves for signs of heat exhaustion.",
+      "value": 94.25042313888795,
+      "public": "Stay in well-ventilated areas and drink adequate water to manage the high humidity levels.",
+      "sensitive": "Children, older adults, and those with respiratory conditions should remain indoors in climate-controlled spaces.",
+      "outdoor_workers": "Outdoor workers should take frequent breaks in shaded areas and maintain steady hydration throughout the day.",
       "model": "gemini-flash-lite-latest"
     }
   ]
