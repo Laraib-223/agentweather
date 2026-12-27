@@ -1,0 +1,178 @@
+{
+  "checked": "2026-12-27T07:56:10.364215+00:00",
+  "action": "retrain_triggered",
+  "model_drift_note": "",
+  "results": [
+    {
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 3.2482501705542086,
+      "threshold": 0.25,
+      "ks_stat": 0.35553624104509063,
+      "ks_p": 7.408397397052296e-18,
+      "drifted": true,
+      "note": ""
+    },
+    {
+      "metric": "temp_c",
+      "drift_type": "data",
+      "score": 4.268300883400464,
+      "threshold": 0.25,
+      "ks_stat": 0.5692425200168563,
+      "ks_p": 2.923075082729243e-47,
+      "drifted": true,
+      "note": ""
+    },
+    {
+      "metric": "precip_mm",
+      "drift_type": "data",
+      "score": 0.0,
+      "threshold": 0.25,
+      "ks_stat": 0.16687737041719353,
+      "ks_p": 0.00032727074995242904,
+      "drifted": false,
+      "note": ""
+    },
+    {
+      "metric": "rain_prob",
+      "drift_type": "data",
+      "score": 0.5307108645751002,
+      "threshold": 0.25,
+      "ks_stat": 0.3425516224188791,
+      "ks_p": 1.409291029847499e-16,
+      "drifted": true,
+      "note": ""
+    },
+    {
+      "metric": "humidity",
+      "drift_type": "data",
+      "score": 1.0607357918925222,
+      "threshold": 0.25,
+      "ks_stat": 0.2967498946481248,
+      "ks_p": 1.7612172245646946e-12,
+      "drifted": true,
+      "note": ""
+    },
+    {
+      "metric": "uv_index",
+      "drift_type": "data",
+      "score": 0.7425432651414023,
+      "threshold": 0.25,
+      "ks_stat": 0.15597345132743368,
+      "ks_p": 0.0009835151659023087,
+      "drifted": true,
+      "note": ""
+    },
+    {
+      "metric": "wind_speed_ms",
+      "drift_type": "data",
+      "score": 0.3071849512700383,
+      "threshold": 0.25,
+      "ks_stat": 0.20946586599241468,
+      "ks_p": 2.149496260839703e-06,
+      "drifted": true,
+      "note": ""
+    },
+    {
+      "metric": "wind_sin",
+      "drift_type": "data",
+      "score": 0.2237952059836238,
+      "threshold": 0.25,
+      "ks_stat": 0.0855720606826802,
+      "ks_p": 0.19785942677361887,
+      "drifted": false,
+      "note": ""
+    },
+    {
+      "metric": "wind_cos",
+      "drift_type": "data",
+      "score": 0.03841425524153321,
+      "threshold": 0.25,
+      "ks_stat": 0.08641487568478712,
+      "ks_p": 0.18913135669323486,
+      "drifted": false,
+      "note": ""
+    },
+    {
+      "metric": "aqi",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "temp_c",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "precip_mm",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "rain_prob",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "humidity",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "uv_index",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "wind_speed_ms",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "wind_sin",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    },
+    {
+      "metric": "wind_cos",
+      "drift_type": "model",
+      "score": null,
+      "threshold": 1.5,
+      "n_pairs": 1,
+      "drifted": false,
+      "note": "not enough matched forecasts (1 of 12)"
+    }
+  ]
+}
