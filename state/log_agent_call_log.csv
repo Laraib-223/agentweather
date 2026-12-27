@@ -129,3 +129,11 @@ SENSITIVE: advice for sensitive groups (children, older adults, people with asth
 WORKERS: advice f","PUBLIC: Air quality is currently unhealthy for sensitive groups in Rawalpindi, though general outdoor activities remain acceptable with standard precautions.
 SENSITIVE: Children, older adults, and individuals with respiratory or heart conditions should limit prolonged or heavy exertion outdoors.
 WORKERS: Outdoor workers are advised to take frequent breaks in shaded areas and monitor for any signs ",0.6981110572814941,ok,
+df6826a0b27d406ca093bcb27dcac237,2026-12-27 23:18:52.677601,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 130.5). Severity: advisory.
+Write exactly three lines, each one calm factual sentence, no emojis:
+PUBLIC: advice for the general public
+SENSITIVE: advice for sensitive groups (children, older adults, people with asthma or heart disease)
+WORKERS: advice f","PUBLIC: Air quality is currently unhealthy for sensitive groups in Rawalpindi with an AQI of 130.5.
+SENSITIVE: Children, older adults, and individuals with respiratory or heart conditions should limit prolonged outdoor exertion.
+WORKERS: Outdoor workers are advised to take frequent breaks in shaded areas and minimize heavy physical labor when possible.",0.5319845676422119,ok,

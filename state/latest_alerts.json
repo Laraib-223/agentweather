@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-27 19:14:44.749760+00:00",
+  "updated": "2026-12-27 23:22:47.276247+00:00",
   "alerts": [
     {
-      "alert_id": "84cbb8f914aa42288e660b2eee0420e1",
-      "alert_time": "2026-12-27 19:12:10.170043+00:00",
+      "alert_id": "53e6cd3248d249738162267978562a7e",
+      "alert_time": "2026-12-27 23:18:52.678297+00:00",
       "metric": "aqi",
       "level": "advisory",
       "label": "air quality unhealthy for sensitive groups",
-      "value": 139.05245574795578,
-      "public": "Air quality is currently unhealthy for sensitive groups in Rawalpindi, though general outdoor activities remain acceptable with standard precautions.",
-      "sensitive": "Children, older adults, and individuals with respiratory or heart conditions should limit prolonged or heavy exertion outdoors.",
-      "outdoor_workers": "Outdoor workers are advised to take frequent breaks in shaded areas and monitor for any signs of breathing discomfort.",
+      "value": 130.5466732711733,
+      "public": "Air quality is currently unhealthy for sensitive groups in Rawalpindi with an AQI of 130.5.",
+      "sensitive": "Children, older adults, and individuals with respiratory or heart conditions should limit prolonged outdoor exertion.",
+      "outdoor_workers": "Outdoor workers are advised to take frequent breaks in shaded areas and minimize heavy physical labor when possible.",
       "model": "gemini-flash-lite-latest"
     }
   ]
