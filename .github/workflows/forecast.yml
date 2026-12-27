@@ -43,6 +43,11 @@ jobs:
           DRIFT_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: python src/agents/graph.py
 
+      - name: Export logs for the dashboard
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+        run: python src/monitoring/export_logs.py
+
       - name: Save agent state
         run: |
           git config user.name "github-actions[bot]"

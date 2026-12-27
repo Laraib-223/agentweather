@@ -19,7 +19,7 @@ PSI_THRESHOLD = 0.25          # data drift: PSI at or above this
 MODEL_RATIO_THRESHOLD = 1.5   # model drift: recent RMSE / validation RMSE at or above this
 MIN_PAIRS = 12                # matched forecasts needed before judging model drift
 CHECK_EVERY_HOURS = 6
-COOLDOWN_HOURS = 24           # at most one retrain trigger per day
+COOLDOWN_HOURS = 72          # at most one retrain trigger per day
 DATA_DRIFT_MIN_METRICS = 3    # data drift in this many metrics triggers a retrain
 
 
