@@ -151,3 +151,11 @@ ALERTS: air quality unhealthy for sensitive groups (advisory)
 Format exactly: the first line is 'HEADLINE: ' ","HEADLINE: Rawalpindi Weather: Temperature at 7.7 C with Unhealthy Air Quality for Sensitive Groups
 
 Residents in Rawalpindi can expect a cool next twenty-four hours as the temperature reaches 7.7 C alongside a humidity level of 78 percent. Current conditions show a zero percent chance of rain and zero point zero millimeters per hour of precipitation, accompanied by a light wind blowing from the no",9.369316339492798,ok,
+f9aa1aaabcce4943b516821e48190cc9,2026-12-28 12:31:24.392870,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 146.5). Severity: advisory.
+Write exactly three lines, each one calm factual sentence, no emojis:
+PUBLIC: advice for the general public
+SENSITIVE: advice for sensitive groups (children, older adults, people with asthma or heart disease)
+WORKERS: advice f","PUBLIC: The air quality in Rawalpindi is currently at an unhealthy level for sensitive groups, so consider limiting prolonged outdoor exertion.
+SENSITIVE: Children , older adults, and individuals with respiratory or heart conditions should avoid heavy physical activity outside today.
+WORKERS: Outdoor workers should take frequent breaks in shaded areas and stay well-hydrated throughout the day.",1.6380953788757324,ok,
