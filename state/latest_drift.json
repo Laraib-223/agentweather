@@ -1,25 +1,25 @@
 {
-  "checked": "2026-12-27T19:14:44.750753+00:00",
+  "checked": "2026-12-28T03:28:25.907990+00:00",
   "action": "cooldown_active",
   "model_drift_note": "",
   "results": [
     {
       "metric": "aqi",
       "drift_type": "data",
-      "score": 3.2039952851313824,
+      "score": 3.182474244629879,
       "threshold": 0.25,
-      "ks_stat": 0.34496336996336996,
-      "ks_p": 8.114201043314885e-17,
+      "ks_stat": 0.34005120895364804,
+      "ks_p": 2.4643501346567557e-16,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "temp_c",
       "drift_type": "data",
-      "score": 4.261529256404646,
+      "score": 4.251756393306932,
       "threshold": 0.25,
-      "ks_stat": 0.5673992673992674,
-      "ks_p": 5.89132345461913e-47,
+      "ks_stat": 0.5606060606060606,
+      "ks_p": 1.0037053649501364e-45,
       "drifted": true,
       "note": ""
     },
@@ -28,68 +28,68 @@
       "drift_type": "data",
       "score": 0.0,
       "threshold": 0.25,
-      "ks_stat": 0.16730769230769238,
-      "ks_p": 0.0003124256026827138,
+      "ks_stat": 0.1646605427093233,
+      "ks_p": 0.0004122081794353262,
       "drifted": false,
       "note": ""
     },
     {
       "metric": "rain_prob",
       "drift_type": "data",
-      "score": 0.499628881817034,
+      "score": 0.4111242843271037,
       "threshold": 0.25,
-      "ks_stat": 0.331959706959707,
-      "ks_p": 1.405879614795584e-15,
+      "ks_stat": 0.3200559602998627,
+      "ks_p": 1.7491924905620407e-14,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "humidity",
       "drift_type": "data",
-      "score": 1.0909006282959486,
+      "score": 1.1101038419586,
       "threshold": 0.25,
-      "ks_stat": 0.3217032967032967,
-      "ks_p": 1.2248935468410077e-14,
+      "ks_stat": 0.3220224897054165,
+      "ks_p": 1.1662564962950726e-14,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "uv_index",
       "drift_type": "data",
-      "score": 0.7328238969703966,
+      "score": 0.7433074803179807,
       "threshold": 0.25,
-      "ks_stat": 0.1554945054945055,
-      "ks_p": 0.0010293819231853296,
+      "ks_stat": 0.15354767184035478,
+      "ks_p": 0.0012444331918292392,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "wind_speed_ms",
       "drift_type": "data",
-      "score": 0.2865166930494198,
+      "score": 0.3068712912179497,
       "threshold": 0.25,
-      "ks_stat": 0.20238095238095238,
-      "ks_p": 5.361340719233531e-06,
+      "ks_stat": 0.21919543870763383,
+      "ks_p": 5.796325062151898e-07,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "wind_sin",
       "drift_type": "data",
-      "score": 0.24112668519422217,
+      "score": 0.23357799474188404,
       "threshold": 0.25,
-      "ks_stat": 0.08653846153846156,
-      "ks_p": 0.18796617935583074,
+      "ks_stat": 0.09383908774152672,
+      "ks_p": 0.124667382528444,
       "drifted": false,
       "note": ""
     },
     {
       "metric": "wind_cos",
       "drift_type": "data",
-      "score": 0.019337320102313187,
+      "score": 0.030912842113172703,
       "threshold": 0.25,
-      "ks_stat": 0.060347985347985356,
-      "ks_p": 0.6071511350459851,
+      "ks_stat": 0.057860838348643195,
+      "ks_p": 0.6587596661681656,
       "drifted": false,
       "note": ""
     },
@@ -98,81 +98,81 @@
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "temp_c",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "precip_mm",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "rain_prob",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "humidity",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "uv_index",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "wind_speed_ms",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "wind_sin",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     },
     {
       "metric": "wind_cos",
       "drift_type": "model",
       "score": null,
       "threshold": 1.5,
-      "n_pairs": 5,
+      "n_pairs": 6,
       "drifted": false,
-      "note": "not enough matched forecasts (5 of 12)"
+      "note": "not enough matched forecasts (6 of 12)"
     }
   ]
 }
