@@ -18,6 +18,7 @@ METRICS = ["aqi", "temp_c", "precip_mm", "rain_prob", "humidity", "uv_index",
 NAIVE_METRICS = {"precip_mm"}
 LIMITS = {"aqi": (0, 500), "precip_mm": (0, None), "rain_prob": (0, 100), "humidity": (0, 100),
           "uv_index": (0, None), "wind_speed_ms": (0, None), "wind_sin": (-1, 1), "wind_cos": (-1, 1)}
+RAIN_PROB_CUTOFF = 20  # below this chance of rain, the forecast rain amount is set to zero
 
 
 class Net(nn.Module):
@@ -93,6 +94,14 @@ def forecast_all(df, mr):
         values[metric] = value
         rows.append({"forecast_time": made, "target_time": target_time, "metric": metric,
                      "forecast": value, "model": model_name, "last_observed": current})
+
+    # Consistency rule: no rain amount when the chance of rain is low
+    if values["rain_prob"] < RAIN_PROB_CUTOFF:
+        for r in rows:
+            if r["metric"] == "precip_mm":
+                r["forecast"] = 0.0
+                r["model"] = "naive_24h+rain_prob_rule"
+        values["precip_mm"] = 0.0
 
     # Wind direction is derived from the forecast sin and cos
     deg = math.degrees(math.atan2(values["wind_sin"], values["wind_cos"])) % 360
