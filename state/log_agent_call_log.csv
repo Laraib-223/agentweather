@@ -167,3 +167,30 @@ SENSITIVE: advice for sensitive groups (children, older adults, people with asth
 WORKERS: advice f","PUBLIC: Air quality in Rawalpindi is currently at an unhealthy level for sensitive groups with an AQI of 136.
 SENSITIVE: Children, older adults, and individuals with respiratory conditions should limit prolonged outdoor exertion.
 WORKERS: Outdoor workers are advised to take frequent breaks in shaded areas and monitor for any breathing discomfort.",3.4629721641540527,ok,
+6345c7d517504fb69e272baf334d3ea3,2026-12-29 05:01:14.240531,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 133.8). Severity: advisory.
+Write exactly three lines, each one calm factual sentence, no emojis:
+PUBLIC: advice for the general public
+SENSITIVE: advice for sensitive groups (children, older adults, people with asthma or heart disease)
+WORKERS: advice f","{
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+",0.3983182907104492,http_503,gemini-3-flash-preview
+5de3178ebddf41dab657ca4119e26a3a,2026-12-29 05:01:17.548511,alert_agent,gemini-3-flash-preview,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 133.8). Severity: advisory.
+Write exactly three lines, each one calm factual sentence, no emojis:
+PUBLIC: advice for the general public
+SENSITIVE: advice for sensitive groups (children, older adults, people with asthma or heart disease)
+WORKERS: advice f","PUBLIC: Residents should consider reducing prolonged or heavy outdoor exertion while air quality levels remain unhealthy for sensitive groups.
+SENSITIVE: Children, older adults, and individuals with heart or respiratory conditions should limit time spent outdoors to minimize exposure.
+WORKERS: Outdoor workers are advised to take frequent breaks and reduce heavy physical labor during the next 24 ho",3.3078815937042236,ok,
+8428845e530244eba97e4f4bc65b0fa0,2026-12-29 05:03:11.975891,report_agent,gemini-flash-lite-latest,"You are a news weather writer for Rawalpindi, Pakistan. Using ONLY the numbers below, write a short news-style weather report for the next 24 hours.
+FORECAST: Temperature 8.1 C; humidity 70 %; chance of rain 4 %; rain amount 0.0 mm/h; UV index 0.8; wind 0.8 m/s from the west; AQI 134
+ALERTS: air quality unhealthy for sensitive groups (advisory)
+Format exactly: the first line is 'HEADLINE: ' follow","HEADLINE: Rawalpindi Weather Report: 8.1 C, 70% Humidity, and Unhealthy Air Quality
+
+Rawalpindi faces a cool and calm 24 hours with the temperature resting at 8.1 C and humidity reaching 70 percent. Residents can expect a very low chance of rain at 4 percent,  with 0.0 mm/h of precipitation anticipated. Winds will be gentle at 0.8 m/s coming from the west, while the ultraviolet index stands at 0.8",1.5442142486572266,ok,

@@ -1,8 +1,8 @@
 {
-  "report_id": "2d8d974b2c0a46ef8623d0d32805d95c",
-  "report_time": "2026-12-28 03:25:15.984713+00:00",
+  "report_id": "798c27666dd74a4ab10b7424ea9e944a",
+  "report_time": "2026-12-29 05:03:11.976717+00:00",
   "reason": "daily",
-  "headline": "Rawalpindi Weather: Temperature at 7.7 C with Unhealthy Air Quality for Sensitive Groups",
-  "body": "Residents in Rawalpindi can expect a cool next twenty-four hours as the temperature reaches 7.7 C alongside a humidity level of 78 percent. Current conditions show a zero percent chance of rain and zero point zero millimeters per hour of precipitation, accompanied by a light wind blowing from the north-west at one point zero meters per second. The ultraviolet index is currently recorded at zero point two, keeping sunshine exposure minimal throughout the day. \n\nAn air quality index of 128 has been officially registered, leading to an active advisory that air quality is unhealthy for sensitive groups. Citizens who fall into sensitive categories are advised to limit prolonged outdoor exertion while these atmospheric conditions persist across the area during the next twenty-four hours.",
+  "headline": "Rawalpindi Weather Report: 8.1 C, 70% Humidity, and Unhealthy Air Quality",
+  "body": "Rawalpindi faces a cool and calm 24 hours with the temperature resting at 8.1 C and humidity reaching 70 percent. Residents can expect a very low chance of rain at 4 percent,  with 0.0 mm/h of precipitation anticipated. Winds will be gentle at 0.8 m/s coming from the west, while the ultraviolet index stands at 0.8. \n\nIn addition to the weather conditions, current atmospheric data shows an AQI of 134. Authorities have issued an advisory noting that the air quality is unhealthy for sensitive groups. Citizens who fall into sensitive categories are advised to take necessary precautions over the coming day.",
   "model": "gemini-flash-lite-latest"
 }
