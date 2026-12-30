@@ -19,3 +19,5 @@
 | 2026-12-22 | gemini-3-flash-preview reply cut off mid-sentence | Probably the 300-token output limit used up by the model's thinking (not confirmed) | Raise the output limit and treat an incomplete reply as a failed call, then fall back |
 | 2026-12-26 | Forecast agent run failed with SyntaxError in forecast.py | A Find and Replace in Notepad mixed two lines together | Replaced the whole file and added a py_compile check before pushing |
 | 2026-12-26 | Alert text from the LLM stated the AQI but gave no advice | Prompt asked for advice but the model summarised the status | Keep the rule-based template as fallback; tighten the prompt and compare alert quality in the report |
+| 2026-12-29 | Forecast showed rain amount while rain probability was near zero | Rain amount used the current value, which can be a leftover from a passing shower | Set rain amount to 0 when rain probability is under 20% |
+| 2026-12-29 | git pull opened a merge screen and push was rejected | The hourly bot commits to the repo, so local and remote histories diverged | Use git pull --rebase (set as the default with git config pull.rebase true) |

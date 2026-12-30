@@ -51,10 +51,12 @@ def build_alert(metric, value, level, label):
     prompt = (
         "You write short public weather alerts for Rawalpindi, Pakistan.\n"
         f"Forecast for the next 24 hours: {label} ({metric} = {value:.1f}{UNITS.get(metric, '')}). Severity: {level}.\n"
-        "Write exactly three lines, each one calm factual sentence, no emojis:\n"
-        "PUBLIC: advice for the general public\n"
-        "SENSITIVE: advice for sensitive groups (children, older adults, people with asthma or heart disease)\n"
-        "WORKERS: advice for outdoor workers"
+        "Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take "
+        "(for example what to avoid, what to carry or wear, or when to stay indoors). "
+        "Do not just repeat the number or the severity. No emojis.\n"
+        "PUBLIC: action for the general public\n"
+        "SENSITIVE: action for sensitive groups (children, older adults, people with asthma or heart disease)\n"
+        "WORKERS: action for outdoor workers"
     )
     text, model = call_llm("alert_agent", prompt, template(label, value, level), validate=valid)
     got = parse(text)
@@ -78,6 +80,8 @@ def alert_node(state):
     for a in alerts:
         print(f"  [{a['level']}] {a['label']} ({a['metric']}={a['value']:.1f}) via {a['model']}")
         print("    public:", a["public"])
+        print("    sensitive:", a["sensitive"])
+        print("    workers:", a["outdoor_workers"])
     if alerts:
         df = pd.DataFrame(alerts)
         df["alert_time"] = pd.to_datetime(df["alert_time"], utc=True)
