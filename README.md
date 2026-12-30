@@ -1,242 +1,60 @@
-\# AgentWeather
+# AgentWeather
 
+AgentWeather forecasts the next 24 hours of weather and air quality for Rawalpindi: AQI, temperature, rain (amount and chance), humidity, UV index and wind (speed and direction). A few small agents write alerts and a weather report from the forecasts and keep an eye on whether the models are going stale.
 
+Live dashboard: https://agentweather-bkdeztzov7wiph2vjavdca.streamlit.app
 
-Automated 24-hour forecasting of six weather and air-quality metrics for \*\*Rawalpindi, Pakistan\*\*, with a LangGraph agent layer that writes alerts and a news-style weather report and watches for data and model drift.
+## Overview
 
+1. Every hour a GitHub Action collects current data from OpenWeather and Open-Meteo and stores it in the Hopsworks Feature Store.
+2. Every night a workflow trains the models and registers the best one for each metric in the Hopsworks Model Registry.
+3. Every hour an agent graph forecasts the next 24 hours, writes alerts, writes a report when needed and checks for drift.
+4. A Streamlit dashboard shows the forecasts, the report, the agent activity, the explanations and the drift results.
 
+## How it works
 
-\*\*Live dashboard:\*\* https://agentweather-bkdeztzov7wiph2vjavdca.streamlit.app
+Every hour a GitHub Action pulls current data from OpenWeather and Open-Meteo, fuses it into one row per hour and stores it in the Hopsworks Feature Store. For training I downloaded 90 days of hourly history from Open-Meteo and built features from it (time features, rolling averages, lags). The target for each row is the value 24 hours later.
 
+Each night a workflow trains five things on the same time-based split (the last 14 days are held out): a naive baseline that just repeats the value from 24 hours ago, Ridge, Random Forest, SARIMAX and an LSTM. The best of Ridge, Random Forest and LSTM for each metric goes into the Hopsworks Model Registry, and a new model only replaces the old one if its validation error is lower.
 
+Every hour the agent graph (LangGraph) then runs four steps:
 
-Metrics forecast 24 hours ahead: AQI, temperature, precipitation (mm and rain probability), humidity, UV index, wind (speed and direction).
+1. Forecast: load the registered models and forecast the next 24 hours. Every forecast is written to a ledger.
+2. Alert: fixed rules decide whether anything is hazardous. Gemini only writes the wording, for the public, sensitive groups and outdoor workers.
+3. Report: writes a news-style report once a day, and again if the set of alerts changes.
+4. Drift: compares the last week of data with the training data and the recent forecast error with the validation error. If something drifts it logs it, opens a GitHub Issue and triggers a training run.
 
+If one Gemini model fails, the next one is tried, and if all fail a plain template is used. Every call is logged with its prompt, response, latency and status.
 
+## Results in short
 
-\## How it works
+The models beat the naive baseline for AQI, humidity, rain probability and the three wind values. Temperature and UV are about a tie, because yesterday's value is already a good guess for a daily cycle. Rain amount is the weak spot: nothing beat the current value, so that is what the forecast uses. The full tables are in docs/final_comparison.md and on the dashboard.
 
+## Things that went wrong
 
+The full list is in docs/issues_log.md. The main ones:
 
-```
+- AQICN had no usable station for Rawalpindi or Islamabad through its API, so air quality comes from OpenWeather and Open-Meteo instead.
+- My laptop blocks some compiled libraries (the Hopsworks client, scikit-learn, PyTorch), so training and the agents run on GitHub Actions and not locally.
+- GitHub often skips or delays hourly scheduled runs, so the live collector has gaps. The 90-day backfill is what the models actually train on.
+- A column type mismatch broke the Hopsworks upload once, so every numeric column is now cast to float.
+- Data drift stays high because the data moves from autumn into winter, and retraining on the same rolling window cannot fix that.
 
-OpenWeather + Open-Meteo APIs
+## Running it
 
-&#x20;       |  (hourly, GitHub Actions)
+Add three secrets in the repository settings under Secrets and variables, then Actions. Their names are listed in the file .env.example. Then start these from the Actions tab, in this order: Backfill features, Daily training, Forecast agent. The dashboard is deployed on Streamlit Community Cloud from dashboard/app.py.
 
-&#x20;       v
+## Where things are
 
-&#x20;fuse + impute + features ----> Hopsworks Feature Store (raw\_observations, weather\_features)
+- src/ingestion and src/features: collecting data and building features
+- src/training: models, comparison and registry
+- src/agents: the four agents and the LLM fallback chain
+- src/monitoring: ledger, LLM call log, log export
+- src/explain: SHAP and LIME
+- dashboard: the Streamlit app
+- state: latest agent output and log exports, committed by the workflow
+- docs: report, results, figures and the issues log
 
-&#x20;       |
+## Limitations
 
-&#x20;       v
-
-&#x20;daily training (naive, Ridge, Random Forest, SARIMAX, LSTM) ----> Hopsworks Model Registry
-
-&#x20;       |
-
-&#x20;       v
-
-&#x20;LangGraph graph (hourly):  Forecast -> Alert -> (Report if new alert or daily) -> Drift
-
-&#x20;       |                       |          |                                        |
-
-&#x20;       v                       v          v                                        v
-
-&#x20;forecast\_ledger          alert\_log   report\_log                    drift\_log + GitHub Issue
-
-&#x20;agent\_call\_log + failure\_log (every LLM call)                       + retrain trigger
-
-&#x20;       |
-
-&#x20;       v
-
-&#x20;state/ and docs/ files ----> Streamlit dashboard
-
-```
-
-
-
-\## Data sources
-
-
-
-\- \*\*OpenWeather\*\* (current weather and air pollution): live hourly collector.
-
-\- \*\*Open-Meteo\*\* (weather, UV, rain probability, air quality, history): live collector and the 90-day backfill used for training.
-
-\- \*\*AQICN\*\* was tried first, but its API returned no usable station for Rawalpindi or Islamabad (see `docs/issues\_log.md`).
-
-\- Fusion: every source keeps its own columns, and fused columns are added (mean for temperature, humidity, wind speed and PM; circular mean for wind direction).
-
-
-
-\## Imputation
-
-
-
-Gaps of 1 to 3 hours are interpolated, longer gaps copy the value from 24 hours earlier, and anything left is forward-filled for up to 6 hours. Every imputed row is flagged (`was\_imputed`, `n\_imputed`). The rule is in `src/features/build\_features.py` and is checked by a self-test.
-
-
-
-\## Models
-
-
-
-For every target the models are compared with a naive baseline (the value from 24 hours ago) on a time-based split (last 14 days held out, never shuffled):
-
-
-
-| Family | Model |
-
-|---|---|
-
-| Baseline | Value from 24 h ago |
-
-| Statistical | SARIMAX (1,0,1)(1,0,1,24) |
-
-| Classical ML | Ridge, Random Forest |
-
-| Deep learning | LSTM (PyTorch, 48 h window, multi-output) |
-
-
-
-Results are in `docs/final\_comparison.md`, `docs/model\_comparison.csv` and on the dashboard's Models tab. The best Ridge, Random Forest or LSTM model per metric goes to the Hopsworks Model Registry, and a new model replaces the registered one only if its validation RMSE is lower (`src/training/registry.py`). Rain amount uses the current value, because no trained model beat it.
-
-
-
-\## Agents (LangGraph, `src/agents/`)
-
-
-
-| Agent | Job |
-
-|---|---|
-
-| Forecast | Loads the registered models, forecasts 24 h ahead, logs every forecast to the Forecast Ledger |
-
-| Alert | Fixed rules decide hazards for all metrics; Gemini writes text for the public, sensitive groups and outdoor workers |
-
-| Weather Report | Writes one news-style report daily and when the set of alerts changes |
-
-| Drift | Data drift (PSI of the last 7 days against training data) and model drift (recent RMSE against validation RMSE); logs events, opens a GitHub Issue and triggers a training run |
-
-
-
-LLM calls try `gemini-flash-lite-latest`, then `gemini-3-flash-preview`, then `gemini-3.1-flash-lite-preview`, and finally a rule-based template. Every attempt (prompt, response, latency, status) goes to `agent\_call\_log`, and failures also go to `failure\_log`.
-
-
-
-\## Logs (Hopsworks Feature Store)
-
-
-
-`forecast\_ledger`, `agent\_call\_log`, `failure\_log`, `alert\_log`, `report\_log`, `drift\_log`. Recent copies are exported to `state/` for the dashboard.
-
-
-
-\## GitHub Actions (`.github/workflows/`)
-
-
-
-| Workflow | Trigger | Purpose |
-
-|---|---|---|
-
-| `hourly\_pipeline.yml` | hourly | Fetch, fuse and upload raw observations |
-
-| `forecast.yml` | hourly | Run the agent graph, export logs, commit `state/` |
-
-| `daily\_train.yml` | daily, manual, or `drift-detected` dispatch | Train and compare all models, register the best |
-
-| `backfill.yml` | manual | Download 90 days of history, build features, upload |
-
-| `eda.yml`, `explain.yml` | manual | EDA figures; SHAP and LIME figures |
-
-| `train\_baselines.yml`, `train\_sarimax.yml`, `train\_lstm.yml` | manual | Per-family training runs |
-
-
-
-GitHub may start scheduled runs several minutes late, and on quiet repositories it skips some.
-
-
-
-\## Secrets (GitHub, Settings, Secrets and variables, Actions)
-
-
-
-\- `OPENWEATHER\_API\_KEY`
-
-\- `HOPSWORKS\_API\_KEY`
-
-\- `GEMINI\_API\_KEY`
-
-
-
-`.env.example` shows the same names for local use. The built-in `GITHUB\_TOKEN` is used to open issues and trigger training.
-
-
-
-\## Repository layout
-
-
-
-```
-
-src/ingestion/   API clients, fusion, history download
-
-src/features/    imputation, time and rolling features, 24 h targets, EDA
-
-src/training/    baselines, SARIMAX, LSTM, train\_all, registry
-
-src/agents/      forecast, alert, report, drift, llm, graph
-
-src/monitoring/  ledger, LLM call log, log export
-
-src/explain/     SHAP and LIME
-
-dashboard/       Streamlit app
-
-state/           latest agent outputs and log exports (committed by the bot)
-
-docs/            report, results tables, figures, issues log
-
-```
-
-
-
-\## Running it
-
-
-
-Everything runs on GitHub Actions: add the three secrets, then start \*\*Backfill features\*\*, \*\*Daily training\*\* and \*\*Forecast agent\*\* from the Actions tab. The dashboard is deployed on Streamlit Community Cloud from `dashboard/app.py`.
-
-
-
-The development laptop blocked some compiled libraries (Hopsworks client, scikit-learn, PyTorch) through an Application Control policy, so those parts were developed and run on GitHub's runners. Details are in `docs/issues\_log.md`.
-
-
-
-\## Known limitations
-
-
-
-\- Only about 90 days of history, so models are weak on rain and hard on AQI (several R2 values are negative).
-
-\- Rain amount is not predicted by a model; the current value is used.
-
-\- Seasonal change (autumn into winter) keeps data drift high, and a retrain on the same rolling window cannot clear it.
-
-\- PSI is unreliable for rain, which is mostly zeros.
-
-\- The "last alert set" is kept in `state/agent\_state.json`, not in the ledger.
-
-
-
-\## Documents
-
-
-
-`docs/issues\_log.md` (issues and fixes), `docs/eda\_findings.md`, `docs/final\_comparison.md`, `docs/registry\_notes.md`, `docs/report.md`.
-
+There are only about 90 days of data, so several R2 values are negative, especially for AQI and rain. The last alert that the agents remember is kept in a small file in the state folder and not in the ledger. The drift score does not work well for rain because it is mostly zeros.
