@@ -11,7 +11,7 @@ STATE = ROOT / "state"
 DOCS = ROOT / "docs"
 FIG = DOCS / "figures"
 
-st.set_page_config(page_title="AgentWeather | Rawalpindi", page_icon="🌤️", layout="wide")
+st.set_page_config(page_title="AgentWeather | Rawalpindi", layout="wide")
 
 CSS = """
 <style>
@@ -22,7 +22,6 @@ CSS = """
        box-shadow: 0 8px 24px rgba(15, 76, 129, .25);}
 .hero-kicker {font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; opacity: .85;}
 .hero-main {display: flex; align-items: center; gap: 14px; margin: 6px 0;}
-.hero-icon {font-size: 3.4rem; line-height: 1;}
 .hero-temp {font-size: 4.2rem; font-weight: 800; line-height: 1;}
 .hero-sub {font-size: .95rem; opacity: .92;}
 .chips {display: flex; flex-wrap: wrap; gap: 10px;}
@@ -63,7 +62,7 @@ CSS = """
 .report .byline {color: #667085; font-size: .82rem; margin-top: 14px;}
 .footer {text-align: center; color: #98a2b3; font-size: .8rem; margin-top: 34px;}
 @media (max-width: 640px) {
-  .hero-temp {font-size: 3rem;} .hero-icon {font-size: 2.4rem;} .hero {padding: 20px;}
+  .hero-temp {font-size: 3rem;} .hero {padding: 20px;}
 }
 </style>
 """
@@ -118,16 +117,6 @@ def uv_band(v):
         if v <= limit:
             return name, color
     return "Extreme", "#7a3fb0"
-
-
-def weather_icon(rain_prob, uv):
-    if rain_prob >= 60:
-        return "🌧️"
-    if rain_prob >= 30:
-        return "🌦️"
-    if uv >= 3:
-        return "☀️"
-    return "⛅"
 
 
 def card(label, value, sub="", pill=None):
@@ -196,8 +185,7 @@ if rec:
     st.markdown(
         f'<div class="hero"><div>'
         f'<div class="hero-kicker">Rawalpindi, Pakistan | 24-hour outlook</div>'
-        f'<div class="hero-main"><span class="hero-icon">{weather_icon(val("rain_prob"), val("uv_index"))}</span>'
-        f'<span class="hero-temp">{val("temp_c"):.1f}°C</span></div>'
+        f'<div class="hero-main"><span class="hero-temp">{val("temp_c"):.1f}°C</span></div>'
         f'<div class="hero-sub">Forecast for {html.escape(pkt(rows[0]["target_time"]))}</div></div>'
         f'<div class="chips">{chip_html}</div></div>'
         f'<div class="updated">Last agent run: {html.escape(pkt(fc.get("updated", "")))} '
@@ -208,8 +196,8 @@ else:
                 '<div class="hero-main"><span class="hero-temp">AgentWeather</span></div>'
                 '<div class="hero-sub">No forecast available yet.</div></div></div>', unsafe_allow_html=True)
 
-tabs = st.tabs(["🌡️ Forecast", "📰 Weather report", "🤖 Agent activity", "📊 EDA",
-                "🔍 Explainability", "📈 Drift", "🏆 Models"])
+tabs = st.tabs(["Forecast", "Weather report", "Agent activity", "EDA",
+                "Explainability", "Drift", "Models"])
 
 # ---------- forecast ----------
 with tabs[0]:
@@ -356,7 +344,7 @@ with tabs[5]:
         c3.markdown(mini("Last check", pkt(drift.get("checked", ""))), unsafe_allow_html=True)
         res = pd.DataFrame(drift.get("results", []))
         if not res.empty:
-            res["status"] = res["drifted"].map({True: "🔴 drift", False: "🟢 ok"})
+            res["status"] = res["drifted"].map({True: "drift", False: "ok"})
             res["score"] = pd.to_numeric(res["score"], errors="coerce").round(3)
             keep = [c for c in ["metric", "drift_type", "score", "threshold", "status", "note"] if c in res.columns]
             st.dataframe(res[keep])
