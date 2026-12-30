@@ -210,3 +210,17 @@ SENSITIVE: advice for sensitive groups (children, older adults, people with asth
 WORKERS: advice f","PUBLIC: Air quality in Rawalpindi is currently at an unhealthy level for sensitive groups.
 SENSITIVE: Children, older adults, and individuals with respiratory conditions should limit prolonged outdoor exertion.
 WORKERS: Outdoor workers are advised to take frequent breaks in shaded areas and stay hydrated.",0.7236106395721436,ok,
+474e9391c7f6426fb8e1acb3f57204b8,2026-12-30 02:18:15.495102,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 137.3). Severity: advisory.
+Write exactly three lines, each one calm factual sentence, no emojis:
+PUBLIC: advice for the general public
+SENSITIVE: advice for sensitive groups (children, older adults, people with asthma or heart disease)
+WORKERS: advice f","PUBLIC: Air quality in Rawalpindi is currently at an unhealthy level for sensitive groups with an AQI of 137.3.
+SENSITIVE: Children, older adults, and individuals with respiratory or heart conditions should limit prolonged outdoor exertion today.
+WORKERS: Outdoor workers are advised to take frequent rest breaks in shaded areas and minimize strenuous physical labor when possible.",3.6307942867279053,ok,
+32284bb946914b85b6d773702088642a,2026-12-30 02:20:11.986506,report_agent,gemini-flash-lite-latest,"You are a news weather writer for Rawalpindi, Pakistan. Using ONLY the numbers below, write a short news-style weather report for the next 24 hours.
+FORECAST: Temperature 7.7 C; humidity 74 %; chance of rain 9 %; rain amount 0.0 mm/h; UV index 0.0; wind 1.2 m/s from the west; AQI 137
+ALERTS: air quality unhealthy for sensitive groups (advisory)
+Format exactly: the first line is 'HEADLINE: ' follow","HEADLINE: Rawalpindi Weather Report: 7.7 C Temperature and Unhealthy Air Quality Advisory
+
+Rawalpindi faces current weather conditions featuring a temperature of 7.7 C alongside a humidity level of 74 %. Residents can expect a chance of rain of 9 %, though the forecasted rain amount remains at 0.0 mm/h over the next twenty-four hours. Outdoor conditions show a UV index of 0.0, while light winds bl",5.599139928817749,ok,
