@@ -270,3 +270,8 @@ Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi 
 Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Limit high-intensity outdoor exercise and choose indoor alternatives when possible.
 SENSITIVE: Stay indoors as much as possible and keep your windows closed throughout the day.
 WORKERS: Wear a protective mask while performing tasks outside to filter out airborne irritants.",4.104135274887085,ok,
+eb8e7b505c66430886374927365768e6,2026-12-31 22:18:33.078337,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 144.2). Severity: advisory.
+Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Limit your outdoor exercise and keep windows closed to keep the smog out of your living spaces.
+SENSITIVE: Children, older adults, and anyone with respiratory conditions should stay indoors as much as possible today.
+WORKERS: Outdoor workers should take frequent breaks in shaded areas and wear a tight-fitting mask while on duty.",3.3461291790008545,ok,
