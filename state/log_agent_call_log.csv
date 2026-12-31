@@ -237,3 +237,16 @@ Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi 
 Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Close your windows today to keep the smog outside from drifting into your living spaces.
 SENSITIVE: Children and older adults should reschedule any outdoor exercise or walks for another day.
 WORKERS: Outdoor workers ought to wear a fitted protective mask while completing their shifts today.",2.0578107833862305,ok,
+03e61f0271a340df9bb577d287579591,2026-12-31 00:06:34.371825,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 140.2). Severity: advisory.
+Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Keep windows closed to prevent outdoor pollution from entering living spaces.
+SENSITIVE: Children and older adults should reschedule vigorous outdoor exercise for another time.
+WORKERS: Outdoor workers should take frequent breaks in shaded indoor areas.",7.269444227218628,ok,
+811440df99d440e3bc9ce15d0419fd5f,2026-12-31 00:09:15.909551,report_agent,gemini-flash-lite-latest,"You are a news weather writer for Rawalpindi, Pakistan. Using ONLY the numbers below, write a short news-style weather report for the next 24 hours.
+FORECAST: Temperature 7.5 C; humidity 75 %; chance of rain 7 %; rain amount 0.0 mm/h; UV index 0.0; wind 1.0 m/s from the west; AQI 140
+ALERTS: air quality unhealthy for sensitive groups (advisory)
+Format exactly: the first line is 'HEADLINE: ' follow","HEADLINE: Rawalpindi Weather: Temperature at 7.5 C with Unhealthy Air Quality for Sensitive Groups
+
+Good day, Rawalpindi. Over the next 24 hours, expect a temperature of 7.5 C alongside a humidity level of 75 %. Residents can anticipate a chance of rain at 7 %, with a rain amount of 0.0 mm/h. The UV index is currently holding steady at 0.0. 
+
+Winds are moving at 1.0 m/s from the west. Meanwhile, t",4.578322410583496,ok,
