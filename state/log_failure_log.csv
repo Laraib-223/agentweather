@@ -7,3 +7,11 @@ call_id,call_time,agent,model,status,error,fallback_used
   }
 }
 ",gemini-3-flash-preview
+65760fb8193540a8bc0b020574bc8ae3,2026-12-31 15:48:33.219741,alert_agent,gemini-flash-lite-latest,http_503,"{
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+",gemini-3-flash-preview
