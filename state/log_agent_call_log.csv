@@ -250,3 +250,8 @@ Format exactly: the first line is 'HEADLINE: ' follow","HEADLINE: Rawalpindi Wea
 Good day, Rawalpindi. Over the next 24 hours, expect a temperature of 7.5 C alongside a humidity level of 75 %. Residents can anticipate a chance of rain at 7 %, with a rain amount of 0.0 mm/h. The UV index is currently holding steady at 0.0. 
 
 Winds are moving at 1.0 m/s from the west. Meanwhile, t",4.578322410583496,ok,
+b1466fab35b248fdb77cb3c84c07d871,2026-12-31 07:25:58.136291,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 139.7). Severity: advisory.
+Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Keep windows closed to prevent smog from entering indoor living spaces today.
+SENSITIVE: Older adults and anyone with asthma should avoid strenuous  outdoor exercise.
+WORKERS: Outdoor laborers should wear a well-fitted protective mask during their shifts.",1.4826774597167969,ok,
