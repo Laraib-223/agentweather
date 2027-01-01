@@ -303,3 +303,14 @@ ALERTS: air quality unhealthy for sensitive groups (advisory); very dry air (adv
 Format exactly: the first l","HEADLINE: Rawalpindi Weather: Temperature 14.9 C, Wind 1.6 m/s, and AQI 136
 
 Rawalpindi experiences a temperature of 14.9 C alongside a wind speed of 1.6 m/s coming from the west over the next twenty-four hours. Current atmospheric conditions show a humidity level of 16 %, accompanied by a chance of rain at 3 % and a rain amount of 0.0 mm/h. The UV index is recorded at 1.1, while the air quality i",0.8309779167175293,ok,
+9582f37fbbda4aa280ca408736bca185,2027-01-01 20:35:12.830846,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 136.2). Severity: advisory.
+Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Keep windows closed to prevent outdoor pollution from entering living and working spaces.
+SENSITIVE: Children, older adults, and those with respiratory conditions should remain indoors today.
+WORKERS: Outdoor laborers must wear properly fitted protective masks during their shifts.",1.367159128189087,ok,
+32c0cbb2ee4d446bae89eeefe226ade4,2027-01-01 20:39:00.668838,report_agent,gemini-flash-lite-latest,"You are a news weather writer for Rawalpindi, Pakistan. Using ONLY the numbers below, write a short news-style weather report for the next 24 hours.
+FORECAST: Temperature 8.5 C; humidity 39 %; chance of rain 8 %; rain amount 0.0 mm/h; UV index 0.0; wind 0.9 m/s from the north-west; AQI 136
+ALERTS: air quality unhealthy for sensitive groups (advisory)
+Format exactly: the first line is 'HEADLINE: ' ","HEADLINE: Rawalpindi Weather Update: Temperature at 8.5 C with Unhealthy Air Quality
+
+Good day, Rawalpindi. Over the next 24 hours, residents can expect a temperature of 8.5 C accompanied by a humidity level of 39 %. The chance of rain is sitting at 8 %, with an expected rain amount of 0.0 mm/h. Outdoor conditions will feature a UV index of 0.0 and a gentle wind moving at 0.9 m/s from the north-we",1.0841858386993408,ok,

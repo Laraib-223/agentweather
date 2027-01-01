@@ -1,7 +1,6 @@
 {
   "alert_signature": [
-    "aqi:advisory",
-    "humidity:advisory"
+    "aqi:advisory"
   ],
   "last_report_date": "2027-01-01"
 }
