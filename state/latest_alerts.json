@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-31 22:25:21.134946+00:00",
+  "updated": "2027-01-01 03:26:01.324330+00:00",
   "alerts": [
     {
-      "alert_id": "6ba4a7d0c66c4833b1f55c4df66c5f1c",
-      "alert_time": "2026-12-31 22:18:33.079116+00:00",
+      "alert_id": "363f9784b5a14b9e95cc81b1d8dbf5dc",
+      "alert_time": "2027-01-01 03:18:47.691257+00:00",
       "metric": "aqi",
       "level": "advisory",
       "label": "air quality unhealthy for sensitive groups",
-      "value": 144.19402501202498,
-      "public": "Limit your outdoor exercise and keep windows closed to keep the smog out of your living spaces.",
-      "sensitive": "Children, older adults, and anyone with respiratory conditions should stay indoors as much as possible today.",
-      "outdoor_workers": "Outdoor workers should take frequent breaks in shaded areas and wear a tight-fitting mask while on duty.",
+      "value": 138.04748917748918,
+      "public": "Keep windows closed today and reduce heavy outdoor exercise during peak pollution hours.",
+      "sensitive": "Children, older adults, and anyone with respiratory conditions should remain indoors as much as possible.",
+      "outdoor_workers": "Outdoor workers should take frequent breaks in shaded areas and wear protective masks when physical exertion is required.",
       "model": "gemini-flash-lite-latest"
     }
   ]
