@@ -22,3 +22,6 @@ Winds are moving at 1.0 m/s from the west. Meanwhile, the air quality index is r
 bbe26400da1e452cbbfa899085fc569e,2027-01-01 03:21:47.153350,daily,Rawalpindi Weather: Temperature at 7.8 C with Unhealthy Air Quality for Sensitive Groups,"Good day, Rawalpindi. Over the next 24 hours, residents will experience a temperature of 7.8 C alongside a humidity level of 36 %. Current atmospheric conditions show a very low chance of rain at 5 %, with a rain amount expected at 0.0 mm/h. Winds are currently moving at 0.9 m/s from the west, while the UV index registers at a minimal 0.1. 
 
 In addition to these weather metrics, an important air q",gemini-flash-lite-latest
+10ac69660a494c8a8cefd78e4dd1303c,2027-01-01 11:58:37.376449,new_alert,"Rawalpindi Weather: Temperature 14.9 C, Wind 1.6 m/s, and AQI 136","Rawalpindi experiences a temperature of 14.9 C alongside a wind speed of 1.6 m/s coming from the west over the next twenty-four hours. Current atmospheric conditions show a humidity level of 16 %, accompanied by a chance of rain at 3 % and a rain amount of 0.0 mm/h. The UV index is recorded at 1.1, while the air quality index reaches 136.
+
+Advisories are currently in effect due to the very dry air",gemini-flash-lite-latest

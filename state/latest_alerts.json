@@ -1,16 +1,28 @@
 {
-  "updated": "2027-01-01 03:26:01.324330+00:00",
+  "updated": "2027-01-01 12:03:00.729577+00:00",
   "alerts": [
     {
-      "alert_id": "363f9784b5a14b9e95cc81b1d8dbf5dc",
-      "alert_time": "2027-01-01 03:18:47.691257+00:00",
+      "alert_id": "1762f8c192e143bf9d3d6b167156e1e7",
+      "alert_time": "2027-01-01 11:55:32.082403+00:00",
       "metric": "aqi",
       "level": "advisory",
       "label": "air quality unhealthy for sensitive groups",
-      "value": 138.04748917748918,
-      "public": "Keep windows closed today and reduce heavy outdoor exercise during peak pollution hours.",
-      "sensitive": "Children, older adults, and anyone with respiratory conditions should remain indoors as much as possible.",
-      "outdoor_workers": "Outdoor workers should take frequent breaks in shaded areas and wear protective masks when physical exertion is required.",
+      "value": 136.1005697450697,
+      "public": "Limit heavy outdoor exercise and keep windows closed to keep indoor air clean.",
+      "sensitive": "Children, older adults, and anyone with respiratory conditions should stay indoors today.",
+      "outdoor_workers": "Outdoor workers should take frequent breaks in shaded areas and wear protective masks.",
+      "model": "gemini-flash-lite-latest"
+    },
+    {
+      "alert_id": "64518d7b11b346d680b6d16428128b89",
+      "alert_time": "2027-01-01 11:55:32.675973+00:00",
+      "metric": "humidity",
+      "level": "advisory",
+      "label": "very dry air",
+      "value": 16.284934255673782,
+      "public": "Carry a reusable water bottle and drink fluids regularly throughout the day to stay hydrated.",
+      "sensitive": "Children and older adults should stay indoors in air-conditioned spaces during the afternoon.",
+      "outdoor_workers": "Outdoor workers must apply moisturizing lotion to exposed skin to prevent painful cracking.",
       "model": "gemini-flash-lite-latest"
     }
   ]

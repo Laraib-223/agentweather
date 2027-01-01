@@ -286,3 +286,20 @@ ALERTS: air quality unhealthy for sensitive groups (advisory)
 Format exactly: the first line is 'HEADLINE: ' follow","HEADLINE: Rawalpindi Weather: Temperature at 7.8 C with Unhealthy Air Quality for Sensitive Groups
 
 Good day, Rawalpindi. Over the next 24 hours, residents will experience a temperature of 7.8 C alongside a humidity level of 36 %. Current atmospheric conditions show a very low chance of rain at 5 %, with a rain amount expected at 0.0 mm/h. Winds are currently moving at 0.9 m/s from the west, while",0.8132567405700684,ok,
+32cc1a9b90114aa19c2c21d31d6149a6,2027-01-01 11:55:32.081604,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 136.1). Severity: advisory.
+Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Limit heavy outdoor exercise and keep windows closed to keep indoor air clean.
+SENSITIVE: Children, older adults, and anyone with respiratory conditions should stay indoors today.
+WORKERS: Outdoor workers should take frequent breaks in shaded areas and wear protective masks.",0.5549366474151611,ok,
+56778f22ce9448b4a187f9a38341058f,2027-01-01 11:55:32.675190,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: very dry air (humidity = 16.3 %). Severity: advisory.
+Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severity. No emojis.
+PUBLIC: a","PUBLIC: Carry a reusable water bottle and drink fluids regularly throughout the day to stay hydrated.
+SENSITIVE: Children and older adults should stay indoors in air-conditioned spaces during the afternoon.
+WORKERS: Outdoor workers must apply moisturizing lotion to exposed skin to prevent painful cracking.",0.5926282405853271,ok,
+d8fbfa0f48764b34b41962666628154b,2027-01-01 11:58:37.375676,report_agent,gemini-flash-lite-latest,"You are a news weather writer for Rawalpindi, Pakistan. Using ONLY the numbers below, write a short news-style weather report for the next 24 hours.
+FORECAST: Temperature 14.9 C; humidity 16 %; chance of rain 3 %; rain amount 0.0 mm/h; UV index 1.1; wind 1.6 m/s from the west; AQI 136
+ALERTS: air quality unhealthy for sensitive groups (advisory); very dry air (advisory)
+Format exactly: the first l","HEADLINE: Rawalpindi Weather: Temperature 14.9 C, Wind 1.6 m/s, and AQI 136
+
+Rawalpindi experiences a temperature of 14.9 C alongside a wind speed of 1.6 m/s coming from the west over the next twenty-four hours. Current atmospheric conditions show a humidity level of 16 %, accompanied by a chance of rain at 3 % and a rain amount of 0.0 mm/h. The UV index is recorded at 1.1, while the air quality i",0.8309779167175293,ok,
