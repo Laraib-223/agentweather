@@ -1,16 +1,16 @@
 {
-  "updated": "2027-01-02 09:46:06.586664+00:00",
+  "updated": "2027-01-02 16:46:25.010456+00:00",
   "alerts": [
     {
-      "alert_id": "0fa3a7e6216e4498921270cff163aa12",
-      "alert_time": "2027-01-02 09:40:37.867865+00:00",
+      "alert_id": "5cb703429f464f3eb7392c25876c3986",
+      "alert_time": "2027-01-02 16:40:44.783824+00:00",
       "metric": "aqi",
       "level": "advisory",
       "label": "air quality unhealthy for sensitive groups",
-      "value": 130.86524116624113,
-      "public": "Keep windows closed today and use air purifiers indoors if you have them available.",
-      "sensitive": "Children, older adults, and anyone with respiratory conditions should avoid outdoor exercise entirely.",
-      "outdoor_workers": "Outdoor workers should take frequent breaks in shaded areas and wear a well-fitted mask during shifts.",
+      "value": 131.81772534752685,
+      "public": "Keep windows closed today and run an air purifier indoors if you have one.",
+      "sensitive": "Children, older adults, and anyone with respiratory conditions should avoid outdoor exercise.",
+      "outdoor_workers": "Outdoor laborers should take frequent breaks in shaded areas and wear protective masks.",
       "model": "gemini-flash-lite-latest"
     }
   ]
