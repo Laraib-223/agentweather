@@ -190,9 +190,7 @@ Explainability
 
 \- SHAP was run on the Random Forest models for AQI, wind speed and temperature, and LIME on the Ridge model for AQI (figures in docs/figures and on the dashboard).
 
-\- \[FILL: SHAP top features for AQI, taken from docs/figures/shap\_aqi.csv, and one sentence on whether that makes sense]
-
-
+\- On the Random Forest model for AQI, the most important features (mean absolute SHAP value) are the current AQI (11.6), the day of the month (4.9), the 24-hour rolling mean of PM2.5 (4.6), the 24-hour rolling mean of temperature (2.3), the month as a sine (1.6), the 24-hour rolling standard deviation of PM2.5 (1.4) and the 24-hour rolling mean of humidity (1.1). The current AQI and the recent PM2.5 level make sense, because tomorrow's air quality depends mostly on today's. The high rank of the day of the month has no physical meaning. With only 90 days it probably acts as a stand-in for the time trend, so a next step is to remove the day and month features and check whether the error changes.
 
 \## 6. Agent performance
 
@@ -206,7 +204,7 @@ Drift detection
 
 \- On 30 December data drift was found again in 6 of 9 metrics (AQI 3.77, temperature 4.02). Model drift was now measurable: UV index was flagged (2.09, later 2.25 against the 1.5 threshold), and the other metrics were below it (AQI 1.33, temperature 1.30, rain probability 0.53). The agent triggered another retraining run and opened a second Issue. Later checks during the cooldown logged "cooldown active" and did not trigger again.
 
-\- Both Issues were reviewed and closed with a comment.
+\- From 26 December to 2 January the drift log holds 18 checks that found drift: 117 rows of data drift and 12 rows of model drift. Retraining was triggered on 20 logged rows (a few checks, because each check logs one row per drifted metric), and 109 rows were marked cooldown active. UV index was flagged most often. and closed with a comment.
 
 \- Limits: a retrain on the same rolling 90-day window cannot clear a seasonal shift, so data drift stays high. PSI is unreliable for rain because it is mostly zeros (score 0.000). The UV model drift is probably inflated, because UV is near zero for half the day and its validation error is tiny.
 
@@ -214,9 +212,9 @@ Drift detection
 
 LLM calls
 
-\- \[FILL: number of LLM calls in the export, percent successful, median latency, from docs/agent\_performance.md]
+\- The export covers 26 December to 2 January and holds 48 LLM calls (36 from the Alert Agent and 12 from the Weather Report Agent). 46 succeeded (95.8 percent). The median latency of successful calls was 1.0 s and the 95th percentile was 6.9 s.
 
-\- \[FILL: number of failed calls and their statuses, and how often the template was used]
+\- 2 calls failed, both with HTTP 503 (service unavailable) from gemini-flash-lite-latest. Both times the chain moved on to gemini-3-flash-preview, which wrote the two alerts that the logs attribute to it, so the fallback worked in real use. The rule-based template was never needed.
 
 \- During development, some Gemini models returned 404 for new users, one model timed out twice, and one reply was cut off mid-sentence. The final chain treats these as failures and moves to the next model.
 
@@ -226,19 +224,17 @@ Alert quality
 
 \- Fixed rules decide hazards, so the alert level does not depend on the LLM. The LLM only writes the text.
 
-\- The first version of the prompt produced text that only repeated the status, for example that the air quality was unhealthy for sensitive groups. After I changed the prompt to ask for concrete actions, the text became useful, for example: "Close your windows today to keep the smog outside from drifting into your living spaces", "Children and older adults should reschedule any outdoor exercise or walks for another day" and "Outdoor workers ought to wear a fitted protective mask while completing their shifts today".
+\- In the first version, the public line only restated the status, for example "Air quality in Rawalpindi is currently at an index of 105.2, which is unhealthy for sensitive groups", while the lines for sensitive groups and workers already gave advice. After I changed the prompt to ask for a concrete action in every line, the public line also became advice, for example "Keep windows closed today and run an air purifier indoors if you have one". After I changed the prompt to ask for concrete actions, the text became useful, for example: "Close your windows today to keep the smog outside from drifting into your living spaces", "Children and older adults should reschedule any outdoor exercise or walks for another day" and "Outdoor workers ought to wear a fitted protective mask while completing their shifts today".
 
 \- One small flaw: the text says "today" while the forecast covers the next 24 hours.
 
-\- \[FILL: number of alerts logged, by level, from docs/agent\_performance.md]
+\- 34 alerts were logged in the export, all at the advisory level: 31 for air quality and 3 for humidity. No warning or severe alert occurred in this period, so the rules for heat, heavy rain and strong wind have not been tested on real data. 32 alerts were written by gemini-flash-lite-latest and 2 by gemini-3-flash-preview. The Weather Report Agent wrote 12 reports (7 daily and 5 because of a new alert), all by gemini-flash-lite-latest. Every hourly run writes the alert text again, even when nothing has changed, so the same advisory is repeated many times. A next step is to reuse the text while the alert stays the same.
 
 
 
 Reliability of the scheduled runs
 
-\- The Forecast agent workflow runs every hour. One run failed in the agent graph step on 31 December, and every run after it succeeded. Nothing was lost, because the next hourly run repeated the work. \[FILL: number of Forecast agent runs and failed runs, from the Actions tab]
-
-
+\- The Forecast agent workflow runs every hour. One run failed in the agent graph step on 31 December, and every run after it succeeded. Nothing was lost, because the next hourly run repeated the work. The forecast ledger holds forecasts from 32 different hours between 26 December and 2 January (about 7 days). The workflow is scheduled every hour, so most scheduled runs did not happen, which matches the earlier finding that GitHub skips scheduled runs on quiet repositories. One run failed, and all the others succeeded.
 
 If an API key fails
 
@@ -295,8 +291,4 @@ The full, dated list is in docs/issues\_log.md.
 \- The last alert set is kept in a small file and not in the ledger.
 
 \- Next steps: collect a full year of data so that seasons are covered, re-score stored models on each new validation window, and forecast rain with a classifier followed by an amount model.
-
-
-
-
 
