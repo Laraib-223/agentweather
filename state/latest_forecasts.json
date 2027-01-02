@@ -1,85 +1,85 @@
 {
-  "updated": "2027-01-02 01:50:38.993559+00:00",
+  "updated": "2027-01-02 09:46:06.586664+00:00",
   "forecasts": [
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "aqi",
-      "forecast": 125.90047880637874,
+      "forecast": 130.86524116624113,
       "model": "random_forest",
-      "last_observed": 133.0
+      "last_observed": 151.0
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "temp_c",
-      "forecast": 8.465875752025752,
+      "forecast": 12.830473504273504,
       "model": "random_forest",
-      "last_observed": 9.6
+      "last_observed": 13.4
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "precip_mm",
       "forecast": 0.0,
       "model": "naive_24h+rain_prob_rule",
       "last_observed": 0.0
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "rain_prob",
-      "forecast": 11.340299606323242,
+      "forecast": 3.2696874141693115,
       "model": "lstm",
-      "last_observed": 0.0
+      "last_observed": 8.0
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "humidity",
-      "forecast": 43.1540900047422,
+      "forecast": 22.710680908420763,
       "model": "ridge",
-      "last_observed": 66.0
+      "last_observed": 61.0
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "uv_index",
-      "forecast": 0.0,
+      "forecast": 1.581220214045214,
       "model": "random_forest",
-      "last_observed": 0.0
+      "last_observed": 1.8
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "wind_speed_ms",
-      "forecast": 0.8447073580430723,
+      "forecast": 2.0776165433625757,
       "model": "random_forest",
-      "last_observed": 1.1944444444444444
+      "last_observed": 0.9166666666666666
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "wind_sin",
       "forecast": -1.0,
       "model": "ridge",
-      "last_observed": -0.9993908270190958
+      "last_observed": -0.5877852522924734
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "wind_cos",
-      "forecast": 0.1547558307647705,
+      "forecast": 0.0804419070482254,
       "model": "lstm",
-      "last_observed": 0.0348994967025012
+      "last_observed": 0.8090169943749473
     },
     {
-      "forecast_time": "2027-01-02 01:00:00+00:00",
-      "target_time": "2027-01-03 01:00:00+00:00",
+      "forecast_time": "2027-01-02 09:00:00+00:00",
+      "target_time": "2027-01-03 09:00:00+00:00",
       "metric": "wind_dir_deg",
-      "forecast": 278.7970708356845,
+      "forecast": 274.5990787696294,
       "model": "derived",
-      "last_observed": 272.0
+      "last_observed": 324.0
     }
   ]
 }

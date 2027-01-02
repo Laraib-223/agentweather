@@ -1,25 +1,25 @@
 {
-  "checked": "2027-01-01T20:44:26.286361+00:00",
+  "checked": "2027-01-02T09:46:06.587395+00:00",
   "action": "cooldown_active",
   "model_drift_note": "",
   "results": [
     {
       "metric": "aqi",
       "drift_type": "data",
-      "score": 3.4674842918059468,
+      "score": 3.5676748059339967,
       "threshold": 0.25,
-      "ks_stat": 0.5161900839413195,
-      "ks_p": 2.186417623569178e-38,
+      "ks_stat": 0.5767100762957117,
+      "ks_p": 1.2859764342887226e-48,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "temp_c",
       "drift_type": "data",
-      "score": 4.601364874291222,
+      "score": 4.695873044684334,
       "threshold": 0.25,
-      "ks_stat": 0.64668157213462,
-      "ks_p": 1.371375582046333e-62,
+      "ks_stat": 0.6506708760852407,
+      "ks_p": 2.0398026431716466e-63,
       "drifted": true,
       "note": ""
     },
@@ -28,169 +28,169 @@
       "drift_type": "data",
       "score": 0.0,
       "threshold": 0.25,
-      "ks_stat": 0.10516199890170241,
-      "ks_p": 0.061588096038398155,
+      "ks_stat": 0.03931202315180227,
+      "ks_p": 0.9632274959127477,
       "drifted": false,
       "note": ""
     },
     {
       "metric": "rain_prob",
       "drift_type": "data",
-      "score": 0.0682002113607975,
+      "score": 0.014756861962643744,
       "threshold": 0.25,
-      "ks_stat": 0.10761355613085444,
-      "ks_p": 0.05233787472895269,
+      "ks_stat": 0.05065772165219695,
+      "ks_p": 0.8043328943331272,
       "drifted": false,
       "note": ""
     },
     {
       "metric": "humidity",
       "drift_type": "data",
-      "score": 0.25731019800741883,
+      "score": 0.26141895873737114,
       "threshold": 0.25,
-      "ks_stat": 0.1530850396171649,
-      "ks_p": 0.00129312947447115,
+      "ks_stat": 0.12403972638779265,
+      "ks_p": 0.016004826256402135,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "uv_index",
       "drift_type": "data",
-      "score": 0.7377253361800497,
+      "score": 0.7388628301224952,
       "threshold": 0.25,
-      "ks_stat": 0.1357280144347689,
-      "ks_p": 0.006189643131234097,
+      "ks_stat": 0.13327413838463542,
+      "ks_p": 0.007626421534979377,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "wind_speed_ms",
       "drift_type": "data",
-      "score": 0.6350126692042464,
+      "score": 0.5459699992633811,
       "threshold": 0.25,
-      "ks_stat": 0.32500784498313334,
-      "ks_p": 6.09391862580619e-15,
+      "ks_stat": 0.3050381478558275,
+      "ks_p": 3.548536084233904e-13,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "wind_sin",
       "drift_type": "data",
-      "score": 0.4056855151496084,
+      "score": 0.5669014536347913,
       "threshold": 0.25,
-      "ks_stat": 0.2519514395544049,
-      "ks_p": 4.362084022697144e-09,
+      "ks_stat": 0.29407392791370685,
+      "ks_p": 2.9097284370355735e-12,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "wind_cos",
       "drift_type": "data",
-      "score": 0.3908326112306999,
+      "score": 0.37911396513400814,
       "threshold": 0.25,
-      "ks_stat": 0.19414372009100167,
-      "ks_p": 1.4870432900587252e-05,
+      "ks_stat": 0.17494738226782414,
+      "ks_p": 0.00013776111965942847,
       "drifted": true,
       "note": ""
     },
     {
       "metric": "aqi",
       "drift_type": "model",
-      "score": 1.1794166179191425,
+      "score": 1.1823698383229666,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 26.167797628902214,
-      "validation_rmse": 22.18706878581238
+      "recent_rmse": 25.262541828427686,
+      "validation_rmse": 21.36602356523169
     },
     {
       "metric": "temp_c",
       "drift_type": "model",
-      "score": 1.1661879043809773,
+      "score": 1.1791601497340398,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 1.99775816989141,
-      "validation_rmse": 1.713067132995036
+      "recent_rmse": 2.015438607042633,
+      "validation_rmse": 1.7092153321982737
     },
     {
       "metric": "precip_mm",
       "drift_type": "model",
-      "score": 0.5031510162592623,
+      "score": 0.48433006562098946,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 0.4266145801540308,
-      "validation_rmse": 0.847885756697361
+      "recent_rmse": 0.41051007115358146,
+      "validation_rmse": 0.8475832914218141
     },
     {
       "metric": "rain_prob",
       "drift_type": "model",
-      "score": 0.4542195256117126,
+      "score": 0.4451786771054392,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 11.07599922949553,
-      "validation_rmse": 24.384683187230035
+      "recent_rmse": 10.707093971024216,
+      "validation_rmse": 24.05122824085367
     },
     {
       "metric": "humidity",
       "drift_type": "model",
-      "score": 0.806561139578474,
+      "score": 1.0191654526354668,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 7.113700735032673,
-      "validation_rmse": 8.819791068474293
+      "recent_rmse": 9.311830454524173,
+      "validation_rmse": 9.136721059808934
     },
     {
       "metric": "uv_index",
       "drift_type": "model",
-      "score": 1.8910476596661272,
+      "score": 1.8152118745965211,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": true,
       "note": "",
-      "recent_rmse": 0.7779438489016237,
-      "validation_rmse": 0.41138246565344266
+      "recent_rmse": 0.7485772648823462,
+      "validation_rmse": 0.41239112379029436
     },
     {
       "metric": "wind_speed_ms",
       "drift_type": "model",
-      "score": 0.9650740745339181,
+      "score": 0.9180612899664063,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 0.8715713147843556,
-      "validation_rmse": 0.9031133855764184
+      "recent_rmse": 0.8418345202450659,
+      "validation_rmse": 0.9169698466165263
     },
     {
       "metric": "wind_sin",
       "drift_type": "model",
-      "score": 0.8708356229042545,
+      "score": 0.9001348989914778,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 0.6277905024848766,
-      "validation_rmse": 0.7209058586638687
+      "recent_rmse": 0.6140705147076514,
+      "validation_rmse": 0.6821983187138545
     },
     {
       "metric": "wind_cos",
       "drift_type": "model",
-      "score": 1.0024731088311518,
+      "score": 1.0061725432341455,
       "threshold": 1.5,
-      "n_pairs": 25,
+      "n_pairs": 27,
       "drifted": false,
       "note": "",
-      "recent_rmse": 0.4761999437215298,
-      "validation_rmse": 0.4750251548161348
+      "recent_rmse": 0.4712130952126356,
+      "validation_rmse": 0.46832235522747717
     }
   ]
 }
