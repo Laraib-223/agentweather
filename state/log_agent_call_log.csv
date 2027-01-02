@@ -314,3 +314,16 @@ ALERTS: air quality unhealthy for sensitive groups (advisory)
 Format exactly: the first line is 'HEADLINE: ' ","HEADLINE: Rawalpindi Weather Update: Temperature at 8.5 C with Unhealthy Air Quality
 
 Good day, Rawalpindi. Over the next 24 hours, residents can expect a temperature of 8.5 C accompanied by a humidity level of 39 %. The chance of rain is sitting at 8 %, with an expected rain amount of 0.0 mm/h. Outdoor conditions will feature a UV index of 0.0 and a gentle wind moving at 0.9 m/s from the north-we",1.0841858386993408,ok,
+8c40c971f60648f7b2a0b73d86412954,2027-01-02 01:44:35.864043,alert_agent,gemini-flash-lite-latest,"You write short public weather alerts for Rawalpindi, Pakistan.
+Forecast for the next 24 hours: air quality unhealthy for sensitive groups (aqi = 125.9). Severity: advisory.
+Write exactly three lines. Each line is one calm sentence that gives a concrete action people should take (for example what to avoid, what to carry or wear, or when to stay indoors). Do not just repeat the number or the severi","PUBLIC: Keep windows closed to prevent outdoor pollution from entering your living spaces today.
+SENSITIVE: Children, older adults, and anyone with respiratory conditions should avoid prolonged outdoor exertion.
+WORKERS: Outdoor laborers should take frequent breaks in shaded areas and wear supportive masks during heavy tasks.",0.5457572937011719,ok,
+0c73fb1b7df945b4963edb26e7eef995,2027-01-02 01:47:05.444726,report_agent,gemini-flash-lite-latest,"You are a news weather writer for Rawalpindi, Pakistan. Using ONLY the numbers below, write a short news-style weather report for the next 24 hours.
+FORECAST: Temperature 8.5 C; humidity 43 %; chance of rain 11 %; rain amount 0.0 mm/h; UV index 0.0; wind 0.8 m/s from the west; AQI 126
+ALERTS: air quality unhealthy for sensitive groups (advisory)
+Format exactly: the first line is 'HEADLINE: ' follo","HEADLINE: Rawalpindi Weather: Temperature 8.5 C and AQI 126 Issued With Air Quality Unhealthy for Sensitive Groups Advisory
+
+Rawalpindi experiences a temperature of 8.5 C with humidity at 43 % and a wind speed of 0.8 m/s coming from the west over the next 24 hours. Residents can expect the chance of rain to remain at 11 %, accompanied by a rain amount of 0.0 mm/h and a UV index of 0.0. 
+
+Current c",0.8186161518096924,ok,
